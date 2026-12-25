@@ -179,16 +179,16 @@ export async function packageManager(repo, dir, pkg) {
 
   const npmrc = at('.npmrc');
   const npmrcText = npmrc ? (await repo.text(npmrc)) || '' : '';
-  const scriptShell = /^\s*script-shell\s*=\s*(.+)$/m.exec(npmrcText);
+  const scriptShell = /^[^\S\r\n]*script-shell\s*=\s*(.+)$/m.exec(npmrcText);
   if (scriptShell) return { name: 'npm', shell: 'custom', detail: scriptShell[1].trim().replace(/^["']|["']$/g, '') };
 
   if (/^bun@/.test(rootField) || (!rootField && (at('bun.lock') || at('bun.lockb')) && !at('package-lock.json') && !at('pnpm-lock.yaml') && !at('yarn.lock'))) {
     return { name: 'bun', shell: 'bun' };
   }
   if (/^pnpm@/.test(rootField) || (!rootField && at('pnpm-lock.yaml'))) {
-    let emu = /^\s*shell-emulator\s*=\s*true\s*$/m.test(npmrcText);
+    let emu = /^[^\S\r\n]*shell-emulator\s*=\s*true\s*$/m.test(npmrcText);
     const ws = at('pnpm-workspace.yaml');
-    if (!emu && ws) emu = /^\s*shellEmulator\s*:\s*true\s*$/m.test((await repo.text(ws)) || '');
+    if (!emu && ws) emu = /^[^\S\r\n]*shellEmulator\s*:\s*true\s*$/m.test((await repo.text(ws)) || '');
     return { name: 'pnpm', shell: emu ? 'yarn' : 'cmd' };
   }
   const yarnMajor = /^yarn@(\d+)/.exec(rootField);

@@ -235,7 +235,7 @@ export async function run(ctx) {
       .replace(/`[^`\n]*`/g, (c) => ' '.repeat(c.length))
       .replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
     let n = 0;
-    const re = /!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]*)?\)|^\s*\[[^\]\n]+\]:\s*<?(\S+?)>?(?:\s|$)|<(?:img|source|video|a)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"'\n]+)["']/gm;
+    const re = /!?\[[^\]\n]{0,1000}\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]{0,1000})?\)|^[^\S\r\n]*\[[^\]\n]{1,1000}\]:\s*<?(\S+?)>?(?:\s|$)|<(?:img|source|video|a)\b[^<>]*?\b(?:src|href)\s*=\s*["']([^"'\n]+)["']/gm;
     for (const m of body.matchAll(re)) {
       if (n >= MAX_PER_FILE) break;
       const ref = (m[1] ?? m[2] ?? m[3] ?? '').trim();

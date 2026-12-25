@@ -138,7 +138,7 @@ export async function run(ctx) {
   for (const f of repo.sources((p) => /\.(bat|cmd)$/i.test(p) && !isFixturePath(p))) {
     const text = await repo.text(f.path);
     if (!text || !text.includes('\n') || text.includes('\r\n')) continue;
-    if (!/^\s*:[A-Za-z_]/m.test(text) || !/\b(goto|call)\b/i.test(text)) continue;
+    if (!/^[^\S\r\n]*:[A-Za-z_]/m.test(text) || !/\b(goto|call)\b/i.test(text)) continue;
     ctx.report({ rule: 'git/batch-lf', file: f.path, line: 1, message: `"${posix.basename(f.path)}" uses labels with GOTO or CALL but is committed with LF line endings. cmd.exe can fail to find the label.` });
   }
 

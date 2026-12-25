@@ -194,7 +194,7 @@ export async function run(ctx) {
     lines.forEach((raw, i) => {
       const line = raw.replace(/\s+#.*$/, '');
       if (base !== 'setup.py') {
-        const sm = /^\s*\[+([^\]]+)\]+\s*$/.exec(line);
+        const sm = /^\s*\[+([^[\]]+)\]+\s*$/.exec(line);
         if (sm) {
           section = sm[1].trim().replace(/["']/g, '');
           key = null;
@@ -252,7 +252,7 @@ export async function run(ctx) {
   // ---- conda environment files
   for (const f of repo.sources((p) => /(^|\/)(environment|env|conda)[^/]*\.ya?ml$/i.test(p) && !isFixturePath(p) && !PLATFORM_REQ_FILE.test(p))) {
     const text = await repo.text(f.path);
-    if (!text || !/^\s*dependencies\s*:/m.test(text)) continue;
+    if (!text || !/^[^\S\r\n]*dependencies\s*:/m.test(text)) continue;
     const doc = toJS(parseYaml(text));
     if (!doc || !Array.isArray(doc.dependencies)) continue;
     const deps = doc.dependencies.filter((d) => typeof d === 'string');
