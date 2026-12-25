@@ -1,6 +1,6 @@
 // Programmatic API.
 //
-//   import { check } from 'womm';
+//   import { check } from 'works-on-mine';
 //   const result = await check('.');
 //   if (result.summary.totals.error) process.exit(1);
 

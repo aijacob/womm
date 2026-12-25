@@ -1,8 +1,9 @@
 {
-  "name": "womm",
+  "name": "works-on-mine",
   "version": "1.0.0",
   "description": "Cross-platform checker for code. Finds what in a repo will break on Windows, macOS or Linux before someone else hits it, and explains errors that only happen on another machine.",
   "keywords": [
+    "womm",
     "works-on-my-machine",
     "cross-platform",
     "portability",

@@ -80,7 +80,7 @@ const structuredData = () =>
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: 'Athul Iyju Jacob', url: 'https://athuliyjujacob.com' },
-    sameAs: ['https://github.com/aijacob/womm', 'https://www.npmjs.com/package/womm'],
+    sameAs: ['https://github.com/aijacob/womm', 'https://www.npmjs.com/package/works-on-mine'],
   }).replace(/</g, '\\u003c');
 
 const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('base64');
