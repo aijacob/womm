@@ -1,0 +1,25 @@
+name: Something broke on another machine and womm said nothing
+description: A portability bug womm should have found
+labels: [missed]
+body:
+  - type: textarea
+    id: error
+    attributes:
+      label: What the other machine printed
+      description: The error text, and which system and shell it came from
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code that caused it
+      description: The line and its file type. A link to the commit that fixed it is even better.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: Where it works
+      description: The system it was written on

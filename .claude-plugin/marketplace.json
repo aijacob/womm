@@ -1,0 +1,18 @@
+{
+  "name": "womm",
+  "description": "womm: find what will break on Windows, macOS or Linux before someone else hits it.",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://athuliyjujacob.com"
+  },
+  "plugins": [
+    {
+      "name": "womm",
+      "source": "./",
+      "description": "Finds what in a project will break on Windows, macOS or Linux, and explains errors that only happen on someone else's machine.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": ["cross-platform", "portability", "windows", "macos", "linux"]
+    }
+  ]
+}

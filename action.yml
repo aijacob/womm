@@ -1,0 +1,40 @@
+name: womm cross-platform check
+description: Find what in a repo will break on Windows, macOS or Linux before someone else hits it.
+author: Athul Iyju Jacob
+branding:
+  icon: monitor
+  color: blue
+inputs:
+  path:
+    description: Folder to check
+    default: .
+  os:
+    description: "Operating systems to check for, comma separated: windows, macos, linux. Empty means all three, or what the project declares"
+    default: ""
+  fail-on:
+    description: "Fail at this level: error, warn or never"
+    default: error
+  changed:
+    description: Only report files changed since this git ref, for example origin/main. Empty checks everything
+    default: ""
+  sarif:
+    description: Also write a SARIF report to this file, for GitHub code scanning. Empty writes none
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        WOMM_PATH: ${{ inputs.path }}
+        WOMM_OS: ${{ inputs.os }}
+        WOMM_FAIL: ${{ inputs.fail-on }}
+        WOMM_CHANGED: ${{ inputs.changed }}
+        WOMM_SARIF: ${{ inputs.sarif }}
+      run: |
+        args=("$WOMM_PATH")
+        if [ -n "$WOMM_OS" ]; then args+=(--os "$WOMM_OS"); fi
+        if [ -n "$WOMM_CHANGED" ]; then args+=(--changed "$WOMM_CHANGED"); fi
+        if [ -n "$WOMM_SARIF" ]; then
+          node "$GITHUB_ACTION_PATH/cli/womm.js" "${args[@]}" --format sarif --out "$WOMM_SARIF" --fail-on never
+        fi
+        node "$GITHUB_ACTION_PATH/cli/womm.js" "${args[@]}" --format github --fail-on "$WOMM_FAIL"

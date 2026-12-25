@@ -1,0 +1,122 @@
+# womm
+
+> womm ("works on my machine") is a free, open source cross-platform checker. It reads a project and lists what will break on Windows, macOS or Linux, with the file, the line, the reason and the fix. It also explains errors that only happen on someone else's machine. 74 checks, no runtime dependencies, MIT licence, by Athul Iyju Jacob.
+
+Run it with `npx github:aijacob/womm` in a project folder (Node.js 20 or newer), or paste a public GitHub repo into https://aijacob.github.io/womm/. womm reads code and does not run it, so a clean report is not proof that a project works.
+
+## Links
+
+- [Web page](https://aijacob.github.io/womm/): check a public repo, a folder or an error message in the browser
+- [README](https://raw.githubusercontent.com/aijacob/womm/main/README.md): install, commands, GitHub Action, settings, questions
+- [Every check](https://raw.githubusercontent.com/aijacob/womm/main/docs/rules.md): what breaks, the error message, the fix and the source
+- [Results on 60 well-known repositories](https://raw.githubusercontent.com/aijacob/womm/main/docs/corpus.md)
+
+## File and folder names
+
+- files/reserved-name: File name is reserved on Windows. Breaks on Windows. Error: error: invalid path '
+- files/illegal-chars: File name has characters Windows does not allow. Breaks on Windows. Error: error: invalid path '
+- files/trailing-dot-space: File or folder name ends with a dot or a space. Breaks on Windows. Error: error: invalid path '
+- files/case-collision: Two paths differ only by upper and lower case. Breaks on Windows, macOS. Error: the following paths have collided
+- files/unicode-collision: Two paths are the same text in different Unicode forms. Breaks on macOS. Error: the following paths have collided
+- files/long-path: Path is long enough to hit the Windows 260 character limit. Breaks on Windows. Error: Filename too long
+- files/symlink: Repository contains symbolic links. Breaks on Windows. Error: EPERM: operation not permitted, symlink
+- files/committed-binaries: Installed dependencies are committed. Breaks on Windows, macOS, Linux. Error: invalid ELF header
+- files/os-junk: Operating system leftovers are committed.
+
+## Line endings and file modes
+
+- git/crlf-script: Script is committed with Windows line endings. Breaks on macOS, Linux. Error: bad interpreter: No such file or directory
+- git/eol-unpinned: Line endings of scripts depend on each contributor's git settings. Breaks on Windows. Error: $'\r': command not found
+- git/batch-lf: Batch file is committed with Unix line endings. Breaks on Windows. Error: The system cannot find the batch label specified
+- git/exec-bit: Script is run directly but is not marked executable in git. Breaks on macOS, Linux. Error: Permission denied
+
+## package.json scripts
+
+- npm/unix-shell-script: npm script is a Unix shell program. Breaks on Windows. Error: was unexpected at this time.
+- npm/posix-command: npm script uses a Unix command. Breaks on Windows. Error: 'rm' is not recognized as an internal or external command
+- npm/inline-env: npm script sets an environment variable Unix-style. Breaks on Windows. Error: 'NODE_ENV' is not recognized as an internal or external command
+- npm/single-quotes: npm script quotes an argument with single quotes. Breaks on Windows. Error: No files matching the pattern "'
+- npm/unquoted-glob: npm script leaves a glob for the shell to expand. Breaks on Windows, Linux, macOS. Error: No files matching the pattern
+- npm/shell-vars: npm script uses $VAR or $(command). Breaks on Windows. Error: $npm_package_version
+- npm/semicolon: npm script separates commands with a semicolon. Breaks on Windows.
+- npm/background-amp: npm script starts a background job with &. Breaks on Windows.
+- npm/dot-slash-command: npm script runs a program as ./path. Breaks on Windows. Error: '.' is not recognized as an internal or external command
+- npm/dev-null: npm script redirects to /dev/null. Breaks on Windows. Error: The system cannot find the path specified.
+- npm/script-shell: Project forces a script shell. Breaks on Windows. Error: spawn /bin/bash ENOENT
+- npm/bin-shebang: bin file has no #! line. Breaks on Windows, macOS, Linux. Error: import: command not found
+
+## Dependencies and lockfiles
+
+- deps/platform-package: A package for one operating system is a required dependency. Breaks on Windows, macOS, Linux. Error: EBADPLATFORM
+- deps/lockfile-one-platform: package-lock.json is missing the builds for other operating systems. Breaks on Windows, macOS, Linux. Error: Cannot find module @rollup/rollup-linux-x64-gnu
+- deps/pip-platform-package: Python requirement only exists for one operating system. Breaks on Windows, macOS, Linux. Error: No matching distribution found for pywin32
+- deps/conda-export: conda environment file was exported from one machine. Breaks on Windows, macOS, Linux. Error: ResolvePackageNotFound
+
+## Upper and lower case in paths
+
+- refs/import-case: Import path uses different capitals than the file on disk. Breaks on Linux. Error: Cannot find module
+- refs/asset-case: Link or asset path uses different capitals than the file on disk. Breaks on Linux. Error: Failed to load resource: the server responded with a status of 404
+
+## Paths from one machine
+
+- machine/home-path: Path to one person's home folder. Breaks on Windows, macOS, Linux.
+- machine/absolute-path: Absolute path to a drive or volume on one machine. Breaks on Windows, macOS, Linux. Error: The device is not ready
+
+## JavaScript and TypeScript
+
+- js/file-url-path: File URL used as a file path. Breaks on Windows. Error: ENOENT: no such file or directory, open 'C:\C:\
+- js/esm-import-path: Dynamic import of an absolute file path. Breaks on Windows. Error: ERR_UNSUPPORTED_ESM_URL_SCHEME
+- js/spawn-shim: spawn() of npm, npx, yarn or another .cmd launcher without a shell. Breaks on Windows. Error: spawn npm ENOENT
+- js/shell-command: Child process runs a command that exists on one OS only. Breaks on Windows, macOS, Linux. Error: 'rm' is not recognized as an internal or external command
+- js/exec-shell-syntax: exec() command string uses Unix shell syntax. Breaks on Windows. Error: error: pathspec '
+- js/env-var: Environment variable that only exists on some operating systems. Breaks on Windows, macOS, Linux. Error: The "path" argument must be of type string. Received undefined
+- js/hardcoded-path: Unix-only path is hard-coded. Breaks on Windows. Error: ENOENT: no such file or directory, open '/tmp/
+- js/path-separator: Real file path is split or matched on "/". Breaks on Windows.
+- js/backslash-path: Path is written with backslashes. Breaks on macOS, Linux. Error: ENOENT: no such file or directory, open 'src\data\
+- js/posix-only-api: process.getuid() and friends do not exist on Windows. Breaks on Windows. Error: TypeError: process.getuid is not a function
+- js/timestamp-filename: File name is built from a timestamp that contains colons. Breaks on Windows. Error: ENOENT: no such file or directory, open '
+- js/path-delimiter: PATH is split or joined with ":". Breaks on Windows.
+- js/eol-split: File content is split on "\n" only. Breaks on Windows.
+
+## Python
+
+- py/open-encoding: Text file opened without an encoding. Breaks on Windows. Error: UnicodeDecodeError: 'charmap' codec can't decode byte
+- py/csv-newline: CSV file opened for writing without newline="". Breaks on Windows. Error: blank line between rows in csv
+- py/platform-import: Module that exists on one operating system is imported unconditionally. Breaks on Windows, macOS, Linux. Error: ModuleNotFoundError: No module named 'fcntl'
+- py/posix-only-api: os or signal function that does not exist on every OS. Breaks on Windows. Error: AttributeError: module 'os' has no attribute 'fork'
+- py/strftime-flag: strftime format uses a platform-specific flag. Breaks on Windows. Error: ValueError: Invalid format string
+- py/interpreter-name: Python or pip is started by a hard-coded command name. Breaks on Windows, macOS, Linux. Error: FileNotFoundError: [WinError 2] The system cannot find the file specified
+- py/shell-command: Subprocess runs a command that exists on one OS only. Breaks on Windows, macOS, Linux. Error: 'clear' is not recognized as an internal or external command
+- py/subprocess-string: subprocess is given a command as one string. Breaks on macOS, Linux. Error: FileNotFoundError: [Errno 2] No such file or directory: 'git status'
+- py/exec-shell-syntax: Shell command string uses Unix shell syntax. Breaks on Windows. Error: error: pathspec '
+- py/env-var: Environment variable that only exists on some operating systems. Breaks on Windows, macOS, Linux. Error: KeyError: 'HOME'
+- py/hardcoded-path: Unix-only path is hard-coded. Breaks on Windows. Error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/
+- py/path-separator: Real file path is split or matched on "/". Breaks on Windows.
+- py/backslash-path: Path is written with backslashes. Breaks on macOS, Linux. Error: FileNotFoundError: [Errno 2] No such file or directory: 'data\\
+- py/multiprocessing-guard: Processes are started at import time, outside `if __name__ == "__main__":`. Breaks on Windows, macOS. Error: RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase
+- py/timestamp-filename: File name is built from a timestamp that contains colons. Breaks on Windows. Error: OSError: [Errno 22] Invalid argument
+- py/locale-name: Locale is set by a Unix-style name. Breaks on Windows. Error: locale.Error: unsupported locale setting
+
+## Shell
+
+- sh/sed-in-place: sed -i is written for one flavour of sed. Breaks on macOS, Linux. Error: sed: 1: "
+- sh/gnu-option: Command uses an option that only GNU tools have. Breaks on macOS. Error: grep: invalid option -- P
+- sh/bsd-option: Command uses an option that only BSD and macOS tools have. Breaks on Linux. Error: date: invalid option -- 'v'
+- sh/missing-command: Command is not installed on every OS. Breaks on macOS, Linux. Error: timeout: command not found
+- sh/bash4-on-macos: Script needs a newer bash than macOS has. Breaks on macOS. Error: declare: -A: invalid option
+- sh/bashism-in-sh: bash syntax in a place that runs /bin/sh. Breaks on Linux. Error: [[: not found
+
+## Makefiles
+
+- make/needs-newer-make: Makefile needs a newer make than macOS ships. Breaks on macOS. Error: *** missing separator.  Stop.
+
+## Docker
+
+- docker/host-docker-internal: host.docker.internal is used without a Linux fallback. Breaks on Linux. Error: getaddrinfo ENOTFOUND host.docker.internal
+- docker/host-network: Container uses host networking. Breaks on macOS, Windows. Error: localhost refused to connect
+
+## GitHub Actions
+
+- ci/windows-default-shell: Workflow step uses bash syntax on a Windows runner. Breaks on Windows. Error: The term 'export' is not recognized as a name of a cmdlet
+- ci/os-specific-step: Workflow step runs a package manager from another OS. Breaks on Windows, macOS, Linux. Error: sudo: apt-get: command not found
+- ci/untested-os: CI never runs on an operating system this project breaks on.

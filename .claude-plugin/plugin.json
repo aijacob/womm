@@ -1,0 +1,24 @@
+{
+  "name": "womm",
+  "version": "1.0.0",
+  "description": "\"Works on my machine\" is not a test result. Finds what in a project will break on Windows, macOS or Linux, and explains errors that only happen on someone else's machine.",
+  "author": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://athuliyjujacob.com"
+  },
+  "homepage": "https://aijacob.github.io/womm/",
+  "repository": "https://github.com/aijacob/womm",
+  "license": "MIT",
+  "keywords": [
+    "cross-platform",
+    "portability",
+    "windows",
+    "macos",
+    "linux",
+    "works-on-my-machine",
+    "lint"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

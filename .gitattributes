@@ -1,0 +1,9 @@
+# Text files stay LF in the repo and on every machine.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.woff2 binary
+*.gif binary
+# The demo project is broken on purpose, line endings included.
+examples/broken-app/scripts/release.sh -text

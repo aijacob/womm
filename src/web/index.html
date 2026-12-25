@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--CSP-->
+<title>womm: check if your code works on Windows, macOS and Linux</title>
+<meta name="description" content="Free cross-platform checker for code. Paste a GitHub repo, a folder or an error message and see what breaks on Windows, macOS or Linux, with the line and the fix.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://aijacob.github.io/womm/">
+<meta name="author" content="Athul Iyju Jacob">
+<meta property="og:url" content="https://aijacob.github.io/womm/">
+<meta property="og:site_name" content="womm">
+<meta property="og:title" content="It works on your machine. Check the other two.">
+<meta property="og:description" content="Find what in a repo will break on Windows, macOS or Linux before someone else hits it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aijacob.github.io/womm/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="It works on your machine. Three rubber stamps: macOS clear, Windows breaks, Linux breaks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232238c9'/%3E%3Crect x='5' y='12' width='6' height='8' fill='%23fff'/%3E%3Crect x='13' y='12' width='6' height='8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Crect x='21' y='12' width='6' height='8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<!--JSONLD-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in"/>
+  </filter>
+</svg>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <nav class="top" aria-label="Sections">
+      <a class="mark" href="#top">womm</a>
+      <span class="top-links">
+        <a href="#checks">What it checks</a>
+        <a href="#run">Run it yourself</a>
+        <a href="https://github.com/aijacob/womm">GitHub</a>
+      </span>
+    </nav>
+
+    <h1>It works on your machine. <span>Check the other two.</span></h1>
+    <p class="lede">womm reads a project and lists what will break on Windows, macOS or Linux: the line, the reason and the fix.</p>
+
+    <form id="ask" autocomplete="off">
+      <label class="sr" for="q">A GitHub repo, or an error message</label>
+      <textarea id="q" rows="1" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste a GitHub repo, or the error someone sent you"></textarea>
+      <button type="submit" id="go">Check</button>
+    </form>
+
+    <p class="or">
+      <button type="button" id="pick" class="quiet">Choose a folder</button>
+      <span>or drop one anywhere on this page. It is read in this tab and never uploaded.</span>
+      <input type="file" id="picker" class="sr" webkitdirectory multiple tabindex="-1" aria-hidden="true">
+    </p>
+
+    <p class="tries" id="tries">
+      <span>Try</span>
+      <button type="button" data-try="sample">a broken sample project</button>
+      <button type="button" data-try="repo" data-value="expressjs/express">expressjs/express</button>
+      <button type="button" data-try="error" data-value="'NODE_ENV' is not recognized as an internal or external command, operable program or batch file.">'NODE_ENV' is not recognized as an internal or external command</button>
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="report" class="sheet" aria-live="polite" aria-label="Result"></section>
+
+    <section id="run" class="plain">
+      <h2>Run it yourself</h2>
+      <p class="intro">The page reads up to 500 files of a public repo. The command line reads everything, works on private code, and can fix the safe things for you.</p>
+      <div class="ways">
+        <article>
+          <div class="about">
+            <h3>In a terminal</h3>
+            <p>Needs Node 20 or newer, and git. No dependencies. The other commands work once womm is installed.</p>
+          </div>
+          <div class="how">
+            <pre data-copy><code>npx github:aijacob/womm</code></pre>
+            <p>To keep it, install it once.</p>
+            <pre data-copy><code>npm install -g github:aijacob/womm</code></pre>
+            <p>Someone sent you an error? Ask what causes it and where it lives in your project.</p>
+            <pre data-copy><code>womm explain "spawn npm ENOENT"</code></pre>
+            <p>Fix line endings, executable bits and missing <code>#!</code> lines.</p>
+            <pre data-copy><code>womm --fix</code></pre>
+          </div>
+        </article>
+        <article>
+          <div class="about">
+            <h3>On every push</h3>
+            <p>A GitHub Action that marks the lines in the pull request and writes a summary.</p>
+          </div>
+          <div class="how">
+            <pre data-copy><code>name: womm
+on: [push, pull_request]
+jobs:
+  womm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aijacob/womm@v1</code></pre>
+            <p>Or as a <a href="https://pre-commit.com">pre-commit</a> hook.</p>
+            <pre data-copy><code>repos:
+  - repo: https://github.com/aijacob/womm
+    rev: v1.0.0
+    hooks:
+      - id: womm</code></pre>
+          </div>
+        </article>
+        <article>
+          <div class="about">
+            <h3>From your coding agent</h3>
+            <p>Agents write code on one system and you run it on another. The skill makes them check before they say it works.</p>
+          </div>
+          <div class="how">
+            <pre data-copy><code>npx skills add aijacob/womm</code></pre>
+            <p>Or as a plugin:</p>
+            <pre data-copy><code>/plugin marketplace add aijacob/womm
+/plugin install womm@womm</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="checks" class="plain">
+      <h2>What it checks</h2>
+      <p class="intro"><!--CHECKS-INTRO--></p>
+      <label class="sr" for="find">Search the checks</label>
+      <input type="search" id="find" placeholder="Search: an error message, a command, a file type" spellcheck="false">
+      <p class="count" id="find-count" aria-live="polite"></p>
+      <div id="catalogue"><!--CATALOGUE--></div>
+    </section>
+
+    <section id="limits" class="plain">
+      <h2>What womm cannot tell you</h2>
+      <ul class="limits">
+        <li>womm reads code and does not run it. Every finding is a pattern that is known to fail, with a source for the claim, and nothing here proves that a project works.</li>
+        <li>A clean report is a good sign and no more than that. You still need CI on all three systems, and womm tells you when your CI skips one that it found problems for.</li>
+        <li>JavaScript, TypeScript, Python, shell, Make, Docker and GitHub Actions get their own checks. Every other language gets the file name, line ending, case and path checks only.</li>
+        <li>It is sometimes wrong. A <code>womm-ignore</code> comment silences one line and <code>.womm.json</code> turns a check off. If a finding is wrong, send an issue with the line that fooled it.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>womm <!--VERSION-->. MIT licence. Made by <a href="https://athuliyjujacob.com">Athul Iyju Jacob</a>. Source on <a href="https://github.com/aijacob/womm">GitHub</a>.</p>
+    <p>This page loads nothing from other sites. It talks to GitHub only when you ask it to check a repo. The typefaces, Big Shoulders and IBM Plex, are built in under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<div id="drop" class="drop" hidden><p>Drop the folder to check it. It stays in this tab.</p></div>
+<script>/*JS*/</script>
+</body>
+</html>

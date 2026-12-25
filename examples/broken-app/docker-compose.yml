@@ -1,0 +1,5 @@
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://app@host.docker.internal:5432/app

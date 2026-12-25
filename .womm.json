@@ -1,0 +1,4 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aijacob/womm/main/schema.json",
+  "ignore": ["examples/**", "skills/womm/scripts/womm.mjs"]
+}

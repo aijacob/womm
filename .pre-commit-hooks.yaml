@@ -1,0 +1,7 @@
+- id: womm
+  name: womm
+  description: Find what will break on Windows, macOS or Linux
+  entry: womm
+  language: node
+  pass_filenames: false
+  always_run: true

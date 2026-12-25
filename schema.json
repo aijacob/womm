@@ -1,0 +1,442 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/aijacob/womm/main/schema.json",
+  "title": "womm configuration",
+  "description": "Settings for womm, in .womm.json or under \"womm\" in package.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "targets": {
+      "description": "The operating systems this project has to work on. Default: all three, or what package.json \"os\" declares.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      }
+    },
+    "ignore": {
+      "description": "Glob patterns for paths womm should not report on, for example \"legacy/**\".",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "description": "Turn a check off or change its level. Keys are a check id (\"js/spawn-shim\") or a group (\"sh\").",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"File and folder names\"."
+        },
+        "files/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"File and folder names\"."
+        },
+        "git": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Line endings and file modes\"."
+        },
+        "git/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Line endings and file modes\"."
+        },
+        "npm": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"package.json scripts\"."
+        },
+        "npm/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"package.json scripts\"."
+        },
+        "deps": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Dependencies and lockfiles\"."
+        },
+        "deps/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Dependencies and lockfiles\"."
+        },
+        "refs": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Upper and lower case in paths\"."
+        },
+        "refs/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Upper and lower case in paths\"."
+        },
+        "machine": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Paths from one machine\"."
+        },
+        "machine/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Paths from one machine\"."
+        },
+        "js": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"JavaScript and TypeScript\"."
+        },
+        "js/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"JavaScript and TypeScript\"."
+        },
+        "py": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Python\"."
+        },
+        "py/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Python\"."
+        },
+        "sh": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Shell\"."
+        },
+        "sh/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Shell\"."
+        },
+        "make": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Makefiles\"."
+        },
+        "make/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Makefiles\"."
+        },
+        "docker": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Docker\"."
+        },
+        "docker/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"Docker\"."
+        },
+        "ci": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"GitHub Actions\"."
+        },
+        "ci/*": {
+          "$ref": "#/definitions/level",
+          "description": "Every check in the group \"GitHub Actions\"."
+        },
+        "files/reserved-name": {
+          "$ref": "#/definitions/level",
+          "description": "File name is reserved on Windows"
+        },
+        "files/illegal-chars": {
+          "$ref": "#/definitions/level",
+          "description": "File name has characters Windows does not allow"
+        },
+        "files/trailing-dot-space": {
+          "$ref": "#/definitions/level",
+          "description": "File or folder name ends with a dot or a space"
+        },
+        "files/case-collision": {
+          "$ref": "#/definitions/level",
+          "description": "Two paths differ only by upper and lower case"
+        },
+        "files/unicode-collision": {
+          "$ref": "#/definitions/level",
+          "description": "Two paths are the same text in different Unicode forms"
+        },
+        "files/long-path": {
+          "$ref": "#/definitions/level",
+          "description": "Path is long enough to hit the Windows 260 character limit"
+        },
+        "files/symlink": {
+          "$ref": "#/definitions/level",
+          "description": "Repository contains symbolic links"
+        },
+        "files/committed-binaries": {
+          "$ref": "#/definitions/level",
+          "description": "Installed dependencies are committed"
+        },
+        "files/os-junk": {
+          "$ref": "#/definitions/level",
+          "description": "Operating system leftovers are committed"
+        },
+        "git/crlf-script": {
+          "$ref": "#/definitions/level",
+          "description": "Script is committed with Windows line endings"
+        },
+        "git/eol-unpinned": {
+          "$ref": "#/definitions/level",
+          "description": "Line endings of scripts depend on each contributor's git settings"
+        },
+        "git/batch-lf": {
+          "$ref": "#/definitions/level",
+          "description": "Batch file is committed with Unix line endings"
+        },
+        "git/exec-bit": {
+          "$ref": "#/definitions/level",
+          "description": "Script is run directly but is not marked executable in git"
+        },
+        "npm/unix-shell-script": {
+          "$ref": "#/definitions/level",
+          "description": "npm script is a Unix shell program"
+        },
+        "npm/posix-command": {
+          "$ref": "#/definitions/level",
+          "description": "npm script uses a Unix command"
+        },
+        "npm/inline-env": {
+          "$ref": "#/definitions/level",
+          "description": "npm script sets an environment variable Unix-style"
+        },
+        "npm/single-quotes": {
+          "$ref": "#/definitions/level",
+          "description": "npm script quotes an argument with single quotes"
+        },
+        "npm/unquoted-glob": {
+          "$ref": "#/definitions/level",
+          "description": "npm script leaves a glob for the shell to expand"
+        },
+        "npm/shell-vars": {
+          "$ref": "#/definitions/level",
+          "description": "npm script uses $VAR or $(command)"
+        },
+        "npm/semicolon": {
+          "$ref": "#/definitions/level",
+          "description": "npm script separates commands with a semicolon"
+        },
+        "npm/background-amp": {
+          "$ref": "#/definitions/level",
+          "description": "npm script starts a background job with &"
+        },
+        "npm/dot-slash-command": {
+          "$ref": "#/definitions/level",
+          "description": "npm script runs a program as ./path"
+        },
+        "npm/dev-null": {
+          "$ref": "#/definitions/level",
+          "description": "npm script redirects to /dev/null"
+        },
+        "npm/script-shell": {
+          "$ref": "#/definitions/level",
+          "description": "Project forces a script shell"
+        },
+        "npm/bin-shebang": {
+          "$ref": "#/definitions/level",
+          "description": "bin file has no #! line"
+        },
+        "deps/platform-package": {
+          "$ref": "#/definitions/level",
+          "description": "A package for one operating system is a required dependency"
+        },
+        "deps/lockfile-one-platform": {
+          "$ref": "#/definitions/level",
+          "description": "package-lock.json is missing the builds for other operating systems"
+        },
+        "deps/pip-platform-package": {
+          "$ref": "#/definitions/level",
+          "description": "Python requirement only exists for one operating system"
+        },
+        "deps/conda-export": {
+          "$ref": "#/definitions/level",
+          "description": "conda environment file was exported from one machine"
+        },
+        "refs/import-case": {
+          "$ref": "#/definitions/level",
+          "description": "Import path uses different capitals than the file on disk"
+        },
+        "refs/asset-case": {
+          "$ref": "#/definitions/level",
+          "description": "Link or asset path uses different capitals than the file on disk"
+        },
+        "machine/home-path": {
+          "$ref": "#/definitions/level",
+          "description": "Path to one person's home folder"
+        },
+        "machine/absolute-path": {
+          "$ref": "#/definitions/level",
+          "description": "Absolute path to a drive or volume on one machine"
+        },
+        "js/file-url-path": {
+          "$ref": "#/definitions/level",
+          "description": "File URL used as a file path"
+        },
+        "js/esm-import-path": {
+          "$ref": "#/definitions/level",
+          "description": "Dynamic import of an absolute file path"
+        },
+        "js/spawn-shim": {
+          "$ref": "#/definitions/level",
+          "description": "spawn() of npm, npx, yarn or another .cmd launcher without a shell"
+        },
+        "js/shell-command": {
+          "$ref": "#/definitions/level",
+          "description": "Child process runs a command that exists on one OS only"
+        },
+        "js/exec-shell-syntax": {
+          "$ref": "#/definitions/level",
+          "description": "exec() command string uses Unix shell syntax"
+        },
+        "js/env-var": {
+          "$ref": "#/definitions/level",
+          "description": "Environment variable that only exists on some operating systems"
+        },
+        "js/hardcoded-path": {
+          "$ref": "#/definitions/level",
+          "description": "Unix-only path is hard-coded"
+        },
+        "js/path-separator": {
+          "$ref": "#/definitions/level",
+          "description": "Real file path is split or matched on \"/\""
+        },
+        "js/backslash-path": {
+          "$ref": "#/definitions/level",
+          "description": "Path is written with backslashes"
+        },
+        "js/posix-only-api": {
+          "$ref": "#/definitions/level",
+          "description": "process.getuid() and friends do not exist on Windows"
+        },
+        "js/timestamp-filename": {
+          "$ref": "#/definitions/level",
+          "description": "File name is built from a timestamp that contains colons"
+        },
+        "js/path-delimiter": {
+          "$ref": "#/definitions/level",
+          "description": "PATH is split or joined with \":\""
+        },
+        "js/eol-split": {
+          "$ref": "#/definitions/level",
+          "description": "File content is split on \"\\n\" only"
+        },
+        "py/open-encoding": {
+          "$ref": "#/definitions/level",
+          "description": "Text file opened without an encoding"
+        },
+        "py/csv-newline": {
+          "$ref": "#/definitions/level",
+          "description": "CSV file opened for writing without newline=\"\""
+        },
+        "py/platform-import": {
+          "$ref": "#/definitions/level",
+          "description": "Module that exists on one operating system is imported unconditionally"
+        },
+        "py/posix-only-api": {
+          "$ref": "#/definitions/level",
+          "description": "os or signal function that does not exist on every OS"
+        },
+        "py/strftime-flag": {
+          "$ref": "#/definitions/level",
+          "description": "strftime format uses a platform-specific flag"
+        },
+        "py/interpreter-name": {
+          "$ref": "#/definitions/level",
+          "description": "Python or pip is started by a hard-coded command name"
+        },
+        "py/shell-command": {
+          "$ref": "#/definitions/level",
+          "description": "Subprocess runs a command that exists on one OS only"
+        },
+        "py/subprocess-string": {
+          "$ref": "#/definitions/level",
+          "description": "subprocess is given a command as one string"
+        },
+        "py/exec-shell-syntax": {
+          "$ref": "#/definitions/level",
+          "description": "Shell command string uses Unix shell syntax"
+        },
+        "py/env-var": {
+          "$ref": "#/definitions/level",
+          "description": "Environment variable that only exists on some operating systems"
+        },
+        "py/hardcoded-path": {
+          "$ref": "#/definitions/level",
+          "description": "Unix-only path is hard-coded"
+        },
+        "py/path-separator": {
+          "$ref": "#/definitions/level",
+          "description": "Real file path is split or matched on \"/\""
+        },
+        "py/backslash-path": {
+          "$ref": "#/definitions/level",
+          "description": "Path is written with backslashes"
+        },
+        "py/multiprocessing-guard": {
+          "$ref": "#/definitions/level",
+          "description": "Processes are started at import time, outside `if __name__ == \"__main__\":`"
+        },
+        "py/timestamp-filename": {
+          "$ref": "#/definitions/level",
+          "description": "File name is built from a timestamp that contains colons"
+        },
+        "py/locale-name": {
+          "$ref": "#/definitions/level",
+          "description": "Locale is set by a Unix-style name"
+        },
+        "sh/sed-in-place": {
+          "$ref": "#/definitions/level",
+          "description": "sed -i is written for one flavour of sed"
+        },
+        "sh/gnu-option": {
+          "$ref": "#/definitions/level",
+          "description": "Command uses an option that only GNU tools have"
+        },
+        "sh/bsd-option": {
+          "$ref": "#/definitions/level",
+          "description": "Command uses an option that only BSD and macOS tools have"
+        },
+        "sh/missing-command": {
+          "$ref": "#/definitions/level",
+          "description": "Command is not installed on every OS"
+        },
+        "sh/bash4-on-macos": {
+          "$ref": "#/definitions/level",
+          "description": "Script needs a newer bash than macOS has"
+        },
+        "sh/bashism-in-sh": {
+          "$ref": "#/definitions/level",
+          "description": "bash syntax in a place that runs /bin/sh"
+        },
+        "make/needs-newer-make": {
+          "$ref": "#/definitions/level",
+          "description": "Makefile needs a newer make than macOS ships"
+        },
+        "docker/host-docker-internal": {
+          "$ref": "#/definitions/level",
+          "description": "host.docker.internal is used without a Linux fallback"
+        },
+        "docker/host-network": {
+          "$ref": "#/definitions/level",
+          "description": "Container uses host networking"
+        },
+        "ci/windows-default-shell": {
+          "$ref": "#/definitions/level",
+          "description": "Workflow step uses bash syntax on a Windows runner"
+        },
+        "ci/os-specific-step": {
+          "$ref": "#/definitions/level",
+          "description": "Workflow step runs a package manager from another OS"
+        },
+        "ci/untested-os": {
+          "$ref": "#/definitions/level",
+          "description": "CI never runs on an operating system this project breaks on"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "level": {
+      "enum": [
+        "off",
+        "error",
+        "warn",
+        "info"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: womm flagged code that works
+description: A finding that is wrong for your code
+labels: [false alarm]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Which check
+      description: The id printed under the finding
+      placeholder: js/spawn-shim
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code it flagged
+      description: The line and enough around it to understand it. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is fine
+      description: What makes this work, and on which systems you have actually run it
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: womm version
+      description: From `womm --version`

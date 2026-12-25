@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+  self:
+    name: womm on womm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: This repo must pass its own check
+        uses: ./
+      - name: The demo project must fail
+        id: demo
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/broken-app
+      - run: test "${{ steps.demo.outcome }}" = failure
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: The generated files match the source
+        run: node scripts/build.mjs --check
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Click through the page
+        run: node scripts/check-page.cjs
