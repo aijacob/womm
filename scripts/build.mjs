@@ -112,7 +112,7 @@ export function llmsTxt() {
     '',
     `> womm ("works on my machine") is a free, open source cross-platform checker. It reads a project and lists what will break on Windows, macOS or Linux, with the file, the line, the reason and the fix. It also explains errors that only happen on someone else's machine. ${RULES.length} checks, no runtime dependencies, MIT licence, by Athul Iyju Jacob.`,
     '',
-    'Run it with `npx github:aijacob/womm` in a project folder (Node.js 20 or newer), or paste a public GitHub repo into https://aijacob.github.io/womm/. womm reads code and does not run it, so a clean report is not proof that a project works.',
+    'Run it with `npx womm` in a project folder (Node.js 20 or newer), or paste a public GitHub repo into https://aijacob.github.io/womm/. womm reads code and does not run it, so a clean report is not proof that a project works.',
     '',
     '## Links',
     '',

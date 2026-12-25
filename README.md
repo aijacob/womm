@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/womm/actions/workflows/ci.yml"><img src="https://github.com/aijacob/womm/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
-  <a href="https://github.com/aijacob/womm/releases"><img src="https://img.shields.io/github/v/release/aijacob/womm?color=2238c9" alt="Latest release"></a>
+  <a href="https://www.npmjs.com/package/womm"><img src="https://img.shields.io/npm/v/womm?color=2238c9" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2238c9" alt="MIT licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-2238c9" alt="No runtime dependencies"></a>
   <a href="https://github.com/aijacob/womm/stargazers"><img src="https://img.shields.io/github/stars/aijacob/womm?color=2238c9" alt="GitHub stars"></a>
@@ -30,10 +30,10 @@
 
 ## Quick start
 
-With Node.js 20 or newer and git, run this in a project folder:
+With Node.js 20 or newer, run this in a project folder:
 
 ```bash
-npx github:aijacob/womm
+npx womm
 ```
 
 Or open **[aijacob.github.io/womm](https://aijacob.github.io/womm/)** and paste a public GitHub repo, drop a folder, or paste an error. A dropped folder is read in the tab and never uploaded.
@@ -72,7 +72,7 @@ The exit code is 1 when something will break, so it can stop a commit or a pull 
 Somebody sends you an error you can't reproduce. Give it to `womm explain`:
 
 ```bash
-npx github:aijacob/womm explain "'NODE_ENV' is not recognized as an internal or external command"
+npx womm explain "'NODE_ENV' is not recognized as an internal or external command"
 ```
 
 It knows more than 300 messages. These are some of the common ones:
@@ -116,7 +116,7 @@ It reads GitHub Actions matrices and `if:` conditions, so a step that only runs 
 Install it once to get the short command:
 
 ```bash
-npm install -g github:aijacob/womm
+npm install -g womm
 ```
 
 ```text
@@ -175,7 +175,7 @@ Or as a plugin:
 ## JavaScript API
 
 ```js
-import { check } from 'womm'; // npm install github:aijacob/womm
+import { check } from 'womm'; // npm install womm
 
 const result = await check('.', { targets: ['windows', 'linux'] });
 console.log(result.summary.perOs.windows.verdict); // "breaks", "risky" or "ok"
@@ -215,7 +215,7 @@ womm --baseline .womm-baseline.json
 
 ### How do I check that my code works on Windows without a Windows machine?
 
-Run `npx github:aijacob/womm --os windows` in the project, or paste the repo into [the web page](https://aijacob.github.io/womm/). womm reads the code for patterns that are known to fail on Windows, so it doesn't need to run there. To prove that it works, add `windows-latest` to your GitHub Actions matrix as well.
+Run `npx womm --os windows` in the project, or paste the repo into [the web page](https://aijacob.github.io/womm/). womm reads the code for patterns that are known to fail on Windows, so it doesn't need to run there. To prove that it works, add `windows-latest` to your GitHub Actions matrix as well.
 
 ### Why does my npm script work on Mac but not on Windows?
 
