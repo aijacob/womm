@@ -78,7 +78,7 @@ export async function run(ctx) {
   for (const f of composeFiles) {
     const t = await repo.text(f.path);
     if (!t) continue;
-    const m = /^\s*network_mode\s*:\s*["']?host["']?\s*(?:#.*)?$/m.exec(t);
+    const m = /^[^\S\r\n]*network_mode\s*:\s*["']?host["']?\s*(?:#.*)?$/m.exec(t);
     if (!m) continue;
     const line = lineIndex(t).pos(m.index + m[0].indexOf('network_mode')).line;
     ctx.report({

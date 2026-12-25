@@ -2389,15 +2389,15 @@ async function packageManager(repo, dir, pkg) {
   }
   const npmrc = at(".npmrc");
   const npmrcText = npmrc ? await repo.text(npmrc) || "" : "";
-  const scriptShell = /^\s*script-shell\s*=\s*(.+)$/m.exec(npmrcText);
+  const scriptShell = /^[^\S\r\n]*script-shell\s*=\s*(.+)$/m.exec(npmrcText);
   if (scriptShell) return { name: "npm", shell: "custom", detail: scriptShell[1].trim().replace(/^["']|["']$/g, "") };
   if (/^bun@/.test(rootField) || !rootField && (at("bun.lock") || at("bun.lockb")) && !at("package-lock.json") && !at("pnpm-lock.yaml") && !at("yarn.lock")) {
     return { name: "bun", shell: "bun" };
   }
   if (/^pnpm@/.test(rootField) || !rootField && at("pnpm-lock.yaml")) {
-    let emu = /^\s*shell-emulator\s*=\s*true\s*$/m.test(npmrcText);
+    let emu = /^[^\S\r\n]*shell-emulator\s*=\s*true\s*$/m.test(npmrcText);
     const ws = at("pnpm-workspace.yaml");
-    if (!emu && ws) emu = /^\s*shellEmulator\s*:\s*true\s*$/m.test(await repo.text(ws) || "");
+    if (!emu && ws) emu = /^[^\S\r\n]*shellEmulator\s*:\s*true\s*$/m.test(await repo.text(ws) || "");
     return { name: "pnpm", shell: emu ? "yarn" : "cmd" };
   }
   const yarnMajor = /^yarn@(\d+)/.exec(rootField);
@@ -2677,7 +2677,7 @@ async function run2(ctx) {
   for (const f of repo.sources((p) => /\.(bat|cmd)$/i.test(p) && !isFixturePath(p))) {
     const text = await repo.text(f.path);
     if (!text || !text.includes("\n") || text.includes("\r\n")) continue;
-    if (!/^\s*:[A-Za-z_]/m.test(text) || !/\b(goto|call)\b/i.test(text)) continue;
+    if (!/^[^\S\r\n]*:[A-Za-z_]/m.test(text) || !/\b(goto|call)\b/i.test(text)) continue;
     ctx.report({ rule: "git/batch-lf", file: f.path, line: 1, message: `"${posix.basename(f.path)}" uses labels with GOTO or CALL but is committed with LF line endings. cmd.exe can fail to find the label.` });
   }
   if (!repo.info.hasModes) return;
@@ -3230,7 +3230,7 @@ async function run4(ctx) {
     lines.forEach((raw, i) => {
       const line = raw.replace(/\s+#.*$/, "");
       if (base !== "setup.py") {
-        const sm = /^\s*\[+([^\]]+)\]+\s*$/.exec(line);
+        const sm = /^\s*\[+([^[\]]+)\]+\s*$/.exec(line);
         if (sm) {
           section = sm[1].trim().replace(/["']/g, "");
           key = null;
@@ -3275,7 +3275,7 @@ async function run4(ctx) {
   }
   for (const f of repo.sources((p) => /(^|\/)(environment|env|conda)[^/]*\.ya?ml$/i.test(p) && !isFixturePath(p) && !PLATFORM_REQ_FILE.test(p))) {
     const text = await repo.text(f.path);
-    if (!text || !/^\s*dependencies\s*:/m.test(text)) continue;
+    if (!text || !/^[^\S\r\n]*dependencies\s*:/m.test(text)) continue;
     const doc = toJS(parseYaml(text));
     if (!doc || !Array.isArray(doc.dependencies)) continue;
     const deps = doc.dependencies.filter((d) => typeof d === "string");
@@ -3539,7 +3539,7 @@ async function run5(ctx) {
     const dir = posix.dirname(f.path);
     const body = text.replace(/^(```|~~~)[\s\S]*?^\1[^\n]*$/gm, (c) => c.replace(/[^\n]/g, " ")).replace(/`[^`\n]*`/g, (c) => " ".repeat(c.length)).replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, " "));
     let n = 0;
-    const re = /!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]*)?\)|^\s*\[[^\]\n]+\]:\s*<?(\S+?)>?(?:\s|$)|<(?:img|source|video|a)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"'\n]+)["']/gm;
+    const re = /!?\[[^\]\n]{0,1000}\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]{0,1000})?\)|^[^\S\r\n]*\[[^\]\n]{1,1000}\]:\s*<?(\S+?)>?(?:\s|$)|<(?:img|source|video|a)\b[^<>]*?\b(?:src|href)\s*=\s*["']([^"'\n]+)["']/gm;
     for (const m of body.matchAll(re)) {
       if (n >= MAX_PER_FILE) break;
       const ref = (m[1] ?? m[2] ?? m[3] ?? "").trim();
@@ -5388,7 +5388,7 @@ async function run11(ctx) {
   for (const f of composeFiles) {
     const t = await repo.text(f.path);
     if (!t) continue;
-    const m = /^\s*network_mode\s*:\s*["']?host["']?\s*(?:#.*)?$/m.exec(t);
+    const m = /^[^\S\r\n]*network_mode\s*:\s*["']?host["']?\s*(?:#.*)?$/m.exec(t);
     if (!m) continue;
     const line = lineIndex(t).pos(m.index + m[0].indexOf("network_mode")).line;
     ctx.report({
