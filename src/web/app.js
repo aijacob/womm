@@ -320,7 +320,7 @@ async function runGithub(target) {
     const notices = [];
     if (out.truncated) notices.push('GitHub returned only part of the file list because this repo is very large.');
     if (out.stopped) notices.push('GitHub asked this page to slow down, so some files were not read.');
-    if (out.partial) notices.push(`This is a partial check: womm read ${out.read} of the files it wanted, up to its limit of ${LIMITS.files} per repo. Run \`npx github:aijacob/womm\` inside the project for the full report.`);
+    if (out.partial) notices.push(`This is a partial check: womm read ${out.read} of the files it wanted, up to its limit of ${LIMITS.files} per repo. Run \`npx works-on-mine\` inside the project for the full report.`);
     const base = `https://github.com/${slug}`;
     const share = `${location.origin}${location.pathname}#${slug}${target.ref ? '@' + target.ref : ''}`;
     try {

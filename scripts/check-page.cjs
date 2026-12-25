@@ -145,7 +145,7 @@ async function main() {
 
     // code blocks
     await page.locator('pre[data-copy] .copy').first().click();
-    ok((await page.evaluate(() => navigator.clipboard.readText()).catch(() => '')) === 'npx github:aijacob/womm', 'a command is copied');
+    ok((await page.evaluate(() => navigator.clipboard.readText()).catch(() => '')) === 'npx works-on-mine', 'a command is copied');
 
     ok(seen.errors.length === 0, 'no errors in the console', seen.errors.join(' | '));
     ok(seen.outside.length === 0 && seen.api === 0, 'no request left the page', seen.outside.join(' '));
