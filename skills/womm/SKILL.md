@@ -1,7 +1,7 @@
 ---
 name: womm
 description: Find and fix what makes a project work on one machine and break on another (Windows, macOS, Linux). Use before saying code works, before publishing a repo, package or script, after adding npm scripts, shell scripts, Makefiles, Dockerfiles or CI workflows, and when someone reports an error that only happens on their machine or in CI, such as "is not recognized as an internal or external command", "spawn npm ENOENT", "bad interpreter" or a module that is only missing on Linux.
-license: MIT
+license: Apache-2.0
 ---
 
 # womm

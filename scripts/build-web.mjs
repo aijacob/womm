@@ -76,7 +76,7 @@ const structuredData = () =>
     operatingSystem: 'Windows, macOS, Linux',
     softwareVersion: VERSION,
     softwareRequirements: 'Node.js 20 or newer for the command line. The web page needs only a browser.',
-    license: 'https://opensource.org/license/mit',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: 'Athul Iyju Jacob', url: 'https://athuliyjujacob.com' },
