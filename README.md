@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/womm/actions/workflows/ci.yml"><img src="https://github.com/aijacob/womm/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/works-on-mine"><img src="https://img.shields.io/npm/v/works-on-mine?color=2238c9" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2238c9" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-2238c9" alt="Apache 2.0 licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-2238c9" alt="No runtime dependencies"></a>
   <a href="https://github.com/aijacob/womm/stargazers"><img src="https://img.shields.io/github/stars/aijacob/womm?color=2238c9" alt="GitHub stars"></a>
 </p>
@@ -239,7 +239,7 @@ The script was saved or checked out with Windows line endings. Add `* text=auto 
 
 ### Does it need an account or an API key?
 
-No. It is MIT licensed and there is no AI model behind it. The same input always gives the same report.
+No. It is Apache 2.0 licensed and there is no AI model behind it. The same input always gives the same report.
 
 ## How often is it wrong?
 
@@ -272,4 +272,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). A new check needs a source for its claim
 
 ## Licence
 
-[MIT](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com) at [Old Port Solutions](https://oldport.ae).
+[Apache 2.0](LICENSE). Made by [Athul Iyju Jacob](https://athuliyjujacob.com) at [Old Port Solutions](https://oldport.ae).
+
+**Using womm in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/womm/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with womm](https://img.shields.io/badge/made_with-womm-2238c9)](https://github.com/aijacob/womm)
+```
